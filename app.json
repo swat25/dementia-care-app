@@ -9,7 +9,16 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "Allows the app to connect to the patient's GPS wearable to receive real-time location and safety alerts.",
+        "NSLocationWhenInUseUsageDescription": "Allows the app to scan for the Bluetooth wearable while the app is open.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Allows the app to run geofencing logic and scan for the wearable in the background to send critical safety alerts.",
+        "UIBackgroundModes": [
+          "location",
+          "bluetooth-central"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +28,14 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.swat25.dementiacareapp",
+      "permissions": [
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION"
+      ]
     },
     "web": {
       "output": "static",
@@ -27,6 +43,14 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": ["central"],
+          "bluetoothAlwaysPermission": "Allow this app to scan for the patient's wearable in the background to send critical alerts."
+        }
+      ], 
       [
         "expo-splash-screen",
         {
@@ -43,6 +67,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "d7af01e9-b5a6-4a8d-b8fa-48ece11633cd"
+      }
     }
   }
 }

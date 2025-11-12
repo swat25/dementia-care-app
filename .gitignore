@@ -5,8 +5,11 @@ node_modules/
 
 # Expo
 .expo/
+.expo-shared/
 dist/
-web-build/
+build/
+android/app/build/
+ios/build/
 expo-env.d.ts
 
 # Native
@@ -31,6 +34,7 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
 
 # typescript
@@ -41,3 +45,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+*.log
+
+# Firebase or key secrets (if generated)
+google-services.json
+GoogleService-Info.plist
